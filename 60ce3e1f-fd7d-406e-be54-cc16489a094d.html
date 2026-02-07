@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستر كونتنت - كورسات صناعة المحتوى الاحترافية</title>
+    <meta name="description" content="تعلم صناعة المحتوى الرقمي من الصفر إلى الاحتراف. دورات متخصصة في كتابة المحتوى، التسويق الرقمي، التصميم، والتصوير.">
+    <meta name="keywords" content="كورسات صناعة محتوى, تعليم محتوى رقمي, دورات تسويق, كتابة محتوى, تصميم محتوى">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3B82F6",
+                        secondary: "#10B981",
+                        accent: "#8B5CF6",
+                        dark: "#1F2937",
+                        light: "#F9FAFB"
+                    },
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                        'tajawal': ['Tajawal', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-800" dir="rtl">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <nav class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-pen-nib text-white text-lg"></i>
+                    </div>
+                    <a href="#" class="text-2xl font-bold text-dark" onclick="event.preventDefault(); scrollToSection('hero')">مستر كونتنت</a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="event.preventDefault(); scrollToSection('courses')">الكورسات</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="event.preventDefault(); scrollToSection('features')">المميزات</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="event.preventDefault(); scrollToSection('instructors')">المدربين</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="event.preventDefault(); scrollToSection('testimonials')">آراء الطلاب</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="event.preventDefault(); scrollToSection('faq')">الأسئلة الشائعة</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <a href="#" class="hidden md:inline-block px-4 py-2 text-primary hover:text-primary-dark font-medium" onclick="event.preventDefault(); scrollToSection('login')">تسجيل الدخول</a>
+                    <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors font-medium" onclick="scrollToSection('courses')">
+                        ابدأ التعلم الآن
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button class="md:hidden text-gray-700" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="md:hidden hidden py-4 border-t border-gray-200">
+                <div class="flex flex-col space-y-4">
+                    <a href="#" class="text-gray-700 hover:text-primary py-2" onclick="event.preventDefault(); scrollToSection('courses'); toggleMobileMenu()">الكورسات</a>
+                    <a href="#" class="text-gray-700 hover:text-primary py-2" onclick="event.preventDefault(); scrollToSection('features'); toggleMobileMenu()">المميزات</a>
+                    <a href="#" class="text-gray-700 hover:text-primary py-2" onclick="event.preventDefault(); scrollToSection('instructors'); toggleMobileMenu()">المدربين</a>
+                    <a href="#" class="text-gray-700 hover:text-primary py-2" onclick="event.preventDefault(); scrollToSection('testimonials'); toggleMobileMenu()">آراء الطلاب</a>
+                    <a href="#" class="text-gray-700 hover:text-primary py-2" onclick="event.preventDefault(); scrollToSection('faq'); toggleMobileMenu()">الأسئلة الشائعة</a>
+                    <a href="#" class="text-gray-700 hover:text-primary py-2" onclick="event.preventDefault(); scrollToSection('login'); toggleMobileMenu()">تسجيل الدخول</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-gradient text-white py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                        ابدأ رحلتك في عالم <span class="text-yellow-300">صناعة المحتوى</span> الاحترافي
+                    </h1>
+                    <p class="text-xl mb-8 text-gray-100">
+                        دورات متخصصة تغطي جميع جوانب صناعة المحتوى الرقمي. تعلم من خبراء الصناعة وابنِ مهاراتك خطوة بخطوة.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-white text-primary px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors text-lg" onclick="scrollToSection('courses')">
+                            تصفح الكورسات <i class="fas fa-arrow-left mr-2"></i>
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-primary transition-colors text-lg" onclick="scrollToSection('features')">
+                            شاهد الفيديو التعريفي <i class="fas fa-play mr-2"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/600/400?random=1" 
+                         alt="طالب يتعلم صناعة المحتوى على الكمبيوتر" 
+                         class="rounded-2xl shadow-2xl"
+                         loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="stat-card bg-light p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-primary mb-2">5,000+</div>
+                    <div class="text-gray-600">طالب مسجل</div>
+                </div>
+                <div class="stat-card bg-light p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-secondary mb-2">50+</div>
+                    <div class="text-gray-600">كورس متخصص</div>
+                </div>
+                <div class="stat-card bg-light p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-accent mb-2">15+</div>
+                    <div class="text-gray-600">مدرب محترف</div>
+                </div>
+                <div class="stat-card bg-light p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-primary mb-2">4.9/5</div>
+                    <div class="text-gray-600">تقييم الطلاب</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">الكورسات المتاحة</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">اختر من بين مجموعة واسعة من الكورسات المصممة خصيصاً لتطوير مهاراتك في صناعة المحتوى</p>
+            </div>
+
+            <!-- Course Categories -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="px-6 py-2 bg-primary text-white rounded-full font-medium">جميع الكورسات</button>
+                <button class="px-6 py-2 bg-white border border-gray-300 rounded-full font-medium hover:bg-gray-50">كتابة المحتوى</button>
+                <button class="px-6 py-2 bg-white border border-gray-300 rounded-full font-medium hover:bg-gray-50">التسويق الرقمي</button>
+                <button class="px-6 py-2 bg-white border border-gray-300 rounded-full font-medium hover:bg-gray-50">التصميم الجرافيكي</button>
+                <button class="px-6 py-2 bg-white border border-gray-300 rounded-full font-medium hover:bg-gray-50">التصوير والفيديو</button>
+                <button class="px-6 py-2 bg-white border border-gray-300 rounded-full font-medium hover:bg-gray-50">SEO وتحسين المحركات</button>
+            </div>
+
+            <!-- Courses Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Course 1 -->
+                <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300">
+                    <div class="relative">
+                        <img src="https://picsum.photos/400/250?random=2" 
+                             alt="كورس كتابة المحتوى الاحترافي" 
+                             class="w-full h-48 object-cover"
+                             loading="lazy">
+                        <div class="absolute top-4 left-4 bg-secondary text-white px-3 py-1 rounded-full text-sm font-medium">
+                            الأكثر مبيعاً
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-dark mb-2">كتابة المحتوى الاحترافي</h3>
+                                <p class="text-gray-600 text-sm mb-4">تعلم كتابة محتوى جذاب ومؤثر لوسائل التواصل الاجتماعي والمواقع الإلكترونية</p>
+                            </div>
+                            <div class="flex items-center text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <span class="mr-1 font-bold">4.9</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-clock mr-2"></i>
+                                <span>12 ساعة</span>
+                            </div>
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-user-graduate mr-2"></i>
+                                <span>850 طالب</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-primary">299 ر.س</span>
+                                <span class="text-gray-400 line-through mr-2">499 ر.س</span>
+                            </div>
+                            <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors font-medium" onclick="enrollCourse(1)">
+                                اشترك الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300">
+                    <div class="relative">
+                        <img src="https://picsum.photos/400/250?random=3" 
+                             alt="كورس التسويق عبر السوشيال ميديا" 
+                             class="w-full h-48 object-cover"
+                             loading="lazy">
+                        <div class="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">
+                            جديد
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-dark mb-2">التسويق عبر السوشيال ميديا</h3>
+                                <p class="text-gray-600 text-sm mb-4">إستراتيجيات متقدمة للتسويق عبر منصات التواصل الاجتماعي المختلفة</p>
+                            </div>
+                            <div class="flex items-center text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <span class="mr-1 font-bold">4.8</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-clock mr-2"></i>
+                                <span>18 ساعة</span>
+                            </div>
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-user-graduate mr-2"></i>
+                                <span>720 طالب</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-primary">399 ر.س</span>
+                                <span class="text-gray-400 line-through mr-2">599 ر.س</span>
+                            </div>
+                            <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors font-medium" onclick="enrollCourse(2)">
+                                اشترك الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300">
+                    <div class="relative">
+                        <img src="https://picsum.photos/400/250?random=4" 
+                             alt="كورس تصميم المحتوى البصري" 
+                             class="w-full h-48 object-cover"
+                             loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-dark mb-2">تصميم المحتوى البصري</h3>
+                                <p class="text-gray-600 text-sm mb-4">تصميم جرافيكي محترف باستخدام أدوبي فوتوشوب وإليستريتور</p>
+                            </div>
+                            <div class="flex items-center text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <span class="mr-1 font-bold">4.7</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-clock mr-2"></i>
+                                <span>24 ساعة</span>
+                            </div>
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-user-graduate mr-2"></i>
+                                <span>540 طالب</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-primary">449 ر.س</span>
+                                <span class="text-gray-400 line-through mr-2">699 ر.س</span>
+                            </div>
+                            <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors font-medium" onclick="enrollCourse(3)">
+                                اشترك الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="border-2 border-primary text-primary px-8 py-3 rounded-lg font-bold hover:bg-primary hover:text-white transition-colors text-lg">
+                    عرض جميع الكورسات <i class="fas fa-arrow-left mr-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">لماذا تختار مستر كونتنت؟</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">نقدم تجربة تعليمية فريدة تجمع بين الجودة والمرونة والدعم المستمر</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-video text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">دروس فيديو عالية الجودة</h3>
+                    <p class="text-gray-600">دروس مصورة بدقة عالية مع شرح تفصيلي لكل مفهوم</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-certificate text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">شهادات معتمدة</h3>
+                    <p class="text-gray-600">احصل على شهادة معتمدة بعد إكمال كل كورس بنجاح</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">دعم فني مباشر</h3>
+                    <p class="text-gray-600">فريق دعم فني متاح على مدار الساعة للإجابة على استفساراتك</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile-alt text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">تعلم من أي مكان</h3>
+                    <p class="text-gray-600">الوصول للدروس من أي جهاز وفي أي وقت يناسبك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructors Section -->
+    <section id="instructors" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">مدربونا المحترفون</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">تعلم من خبراء الصناعة الذين لديهم سنوات من الخبرة العملية</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <img src="https://picsum.photos/400/300?random=5" 
+                         alt="المدرب أحمد محمد - خبير تسويق رقمي" 
+                         class="w-full h-48 object-cover"
+                         loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">أحمد محمد</h3>
+                        <p class="text-primary font-medium mb-3">خبير تسويق رقمي</p>
+                        <p class="text-gray-600 text-sm mb-4">10+ سنوات خبرة في التسويق الرقمي وإدارة الحملات الإعلانية</p>
+                        <div class="flex space-x-3 space-x-reverse">
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <img src="https://picsum.photos/400/300?random=6" 
+                         alt="المدربة سارة العبدالله - أخصائية كتابة محتوى" 
+                         class="w-full h-48 object-cover"
+                         loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">سارة العبدالله</h3>
+                        <p class="text-primary font-medium mb-3">أخصائية كتابة محتوى</p>
+                        <p class="text-gray-600 text-sm mb-4">كاتبة محتوى محترفة مع خبرة 8 سنوات في وكالات الإعلان الكبرى</p>
+                        <div class="flex space-x-3 space-x-reverse">
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <img src="https://picsum.photos/400/300?random=7" 
+                         alt="المدرب خالد الحربي - مصمم جرافيك محترف" 
+                         class="w-full h-48 object-cover"
+                         loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">خالد الحربي</h3>
+                        <p class="text-primary font-medium mb-3">مصمم جرافيك محترف</p>
+                        <p class="text-gray-600 text-sm mb-4">مصمم معتمد من أدوبي مع خبرة 12 سنة في التصميم البصري</p>
+                        <div class="flex space-x-3 space-x-reverse">
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-behance"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <img src="https://picsum.photos/400/300?random=8" 
+                         alt="المدربة نورة القحطاني - أخصائية SEO" 
+                         class="w-full h-48 object-cover"
+                         loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">نورة القحطاني</h3>
+                        <p class="text-primary font-medium mb-3">أخصائية SEO</p>
+                        <p class="text-gray-600 text-sm mb-4">خبيرة في تحسين محركات البحث مع شهادات دولية من Google</p>
+                        <div class="flex space-x-3 space-x-reverse">
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">ماذا يقول طلابنا؟</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">انضم إلى آلاف الطلاب الناجحين الذين طوروا مهاراتهم معنا</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-2xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://picsum.photos/100/100?random=9" 
+                                 alt="محمد العتيبي - طالب" 
+                                 class="w-full h-full object-cover"
+                                 loading="lazy">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">محمد العتيبي</h4>
+                            <p class="text-gray-600 text-sm">مطور محتوى</p>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-500 mb-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700">"الكورسات غيرت مساري المهني تماماً. تعلمت مهارات عملية ساعدتني في الحصول على عمل حر بمعدل دخل ممتاز."</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://picsum.photos/100/100?random=10" 
+                                 alt="فاطمة السعد - طالبة" 
+                                 class="w-full h-full object-cover"
+                                 loading="lazy">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">فاطمة السعد</h4>
+                            <p class="text-gray-600 text-sm">مديرة تسويق</p>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-500 mb-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700">"الشرح واضح والمحتوى غني. الدعم الفني سريع الاستجابة. أنصح الجميع بالانضمام لهذه المنصة."</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://picsum.photos/100/100?random=11" 
+                                 alt="عبدالله الرشيد - طالب" 
+                                 class="w-full h-full object-cover"
+                                 loading="lazy">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">عبدالله الرشيد</h4>
+                            <p class="text-gray-600 text-sm">رائد أعمال</p>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-500 mb-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-700">"ساعدتني الكورسات في تطوير مهاراتي التسويقية وبناء علامتي التجارية بشكل احترافي."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">الأسئلة الشائعة</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">إجابات على أكثر الأسئلة شيوعاً حول منصتنا وكورساتنا</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-4">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <button class="flex justify-between items-center w-full text-right" onclick="toggleFAQ(1)">
+                            <span class="text-lg font-medium">كيف يمكنني الاشتراك في الكورسات؟</span>
+                            <i class="fas fa-chevron-down text-primary"></i>
+                        </button>
+                        <div id="faq-1" class="mt-4 text-gray-600 hidden">
+                            يمكنك الاشتراك في أي كورس عن طريق الضغط على زر "اشترك الآن" في صفحة الكورس. ستقوم بإكمال عملية الدفع عبر بوابة الدفع الآمنة، ثم ستتمكن من الوصول الفوري للمحتوى.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <button class="flex justify-between items-center w-full text-right" onclick="toggleFAQ(2)">
+                            <span class="text-lg font-medium">هل يمكنني الحصول على استرداد للمبلغ؟</span>
+                            <i class="fas fa-chevron-down text-primary"></i>
+                        </button>
+                        <div id="faq-2" class="mt-4 text-gray-600 hidden">
+                            نعم، نقدم ضمان استرداد المبلغ خلال 30 يوم إذا لم تكن راضياً عن الكورس. يمكنك طلب الاسترداد من ��لال صفحة حسابك.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <button class="flex justify-between items-center w-full text-right" onclick="toggleFAQ(3)">
+                            <span class="text-lg font-medium">كم مدة صلاحية الوصول للكورسات؟</span>
+                            <i class="fas fa-chevron-down text-primary"></i>
+                        </button>
+                        <div id="faq-3" class="mt-4 text-gray-600 hidden">
+                            الوصول للكورسات مدى الحياة بعد الشراء. يمكنك مشاهدة الدروس في أي وقت وتحميل المواد المساعدة.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <button class="flex justify-between items-center w-full text-right" onclick="toggleFAQ(4)">
+                            <span class="text-lg font-medium">هل تقدمون شهادات معتمدة؟</span>
+                            <i class="fas fa-chevron-down text-primary"></i>
+                        </button>
+                        <div id="faq-4" class="mt-4 text-gray-600 hidden">
+                            نعم، تحصل على شهادة إكمال معتمدة من المنصة بعد إنهاء كل كورس بنجاح. يمكنك مشاركتها على LinkedIn وملفك الشخصي.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">ابدأ رحلتك في صناعة المحتوى اليوم</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto text-gray-100">انضم إلى آلاف المحترفين الذين طوروا مهاراتهم وحققوا أحلامهم المهنية</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-white text-primary px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors text-lg" onclick="scrollToSection('courses')">
+                    ابدأ التعلم الآن <i class="fas fa-arrow-left mr-2"></i>
+                </button>
+                <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-primary transition-colors text-lg" onclick="showContactForm()">
+                    تواصل معنا <i class="fas fa-envelope mr-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 space-x-reverse mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-pen-nib text-white text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-bold">مستر كونتنت</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">منصة تعليمية رائدة في مجال صناعة المحتوى الرقمي. نساعدك في تطوير مهاراتك وبناء مستقبل مهني ناجح.</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin text-xl"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-4">الكورسات</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">كتابة المحتوى</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">التسويق الرقمي</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">التصميم الجرافيكي</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">التصوير والفيديو</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">SEO وتحسين المحركات</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-4">روابط سريعة</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">عن المنصة</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">المدربون</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">الشهادات</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">المدونة</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">وظائف</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-4">اتصل بنا</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3"></i>
+                            <span>info@mastercontent.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3"></i>
+                            <span>+966 11 123 4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3"></i>
+                            <span>الرياض، المملكة العربية السعودية</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 mt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2024 مستر كونتنت. جميع الحقوق محفوظة.</p>
+                    <div class="flex space-x-6 space-x-reverse text-sm">
+                        <a href="#" class="text-gray-400 hover:text-white">سياسة الخصوصية</a>
+                        <a href="#" class="text-gray-400 hover:text-white">شروط الاستخدام</a>
+                        <a href="#" class="text-gray-400 hover:text-white">سياسة الاسترداد</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Newsletter Modal -->
+    <div id="newsletterModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">اشترك في نشرتنا البريدية</h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p class="text-gray-600 mb-6">احصل على آخر التحديثات والعروض الخاصة على كورسات صناعة المحتوى</p>
+            <div class="space-y-4">
+                <input type="email" placeholder="بريدك الإلكتروني" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                <button class="w-full bg-primary text-white py-3 rounded-lg font-bold hover:bg-primary-dark transition-colors">
+                    اشترك الآن
+                </button>
+            </div>
+            <p class="text-gray-500 text-sm mt-4">نحن نحترم خصوصيتك. لن نشارك بريدك مع أي طرف ثالث.</p>
+        </div>
+    </div>
+
+    <script>
+        // Define data at the beginning
+        const courses = [
+            {
+                "id": 1,
+                "title": "كتابة المحتوى الاحترافي",
+                "price": 299,
+                "originalPrice": 499,
+                "rating": 4.9,
+                "students": 850,
+                "duration": "12 ساعة"
+            },
+            {
+                "id": 2,
+                "title": "التسويق عبر السوشيال ميديا",
+                "price": 399,
+                "originalPrice": 599,
+                "rating": 4.8,
+                "students": 720,
+                "duration": "18 ساعة"
+            },
+            {
+                "id": 3,
+                "title": "تصميم المحتوى البصري",
+                "price": 449,
+                "originalPrice": 699,
+                "rating": 4.7,
+                "students": 540,
+                "duration": "24 ساعة"
+            }
+        ];
+
+        const instructors = [
+            {
+                "name": "أحمد محمد",
+                "role": "خبير تسويق رقمي",
+                "experience": "10+ سنوات"
+            },
+            {
+                "name": "سارة العبدالله",
+                "role": "أخصائية كتابة محتوى",
+                "experience": "8 سنوات"
+            },
+            {
+                "name": "خالد الحربي",
+                "role": "مصمم جرافيك محترف",
+                "experience": "12 سنة"
+            },
+            {
+                "name": "نورة القحطاني",
+                "role": "أخصائية SEO",
+                "experience": "شهادات دولية"
+            }
+        ];
+
+        // Navigation functions
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Course enrollment
+        function enrollCourse(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (course) {
+                alert(`تم إضافة كورس "${course.title}" إلى سلة التسوق\nالسعر: ${course.price} ر.س`);
+                // In a real application, you would add to cart here
+            }
+        }
+
+        // FAQ toggle
+        function toggleFAQ(id) {
+            const faq = document.getElementById(`faq-${id}`);
+            const icon = event.currentTarget.querySelector('i');
+            
+            faq.classList.toggle('hidden');
+            icon.classList.toggle('fa-chevron-down');
+            icon.classList.toggle('fa-chevron-up');
+        }
+
+        // Modal functions
+        function showNewsletterModal() {
+            document.getElementById('newsletterModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('newsletterModal').classList.add('hidden');
+        }
+
+        function showContactForm() {
+            alert("نموذج الاتصال:\n\nالبريد الإلكتروني: info@mastercontent.com\nالهاتف: +966 11 123 4567\nساعات العمل: الأحد - الخميس، 9 ص - 5 م");
+        }
+
+        // Initialize newsletter modal after 5 seconds
+        setTimeout(() => {
+            if (!localStorage.getItem('newsletterShown')) {
+                showNewsletterModal();
+                localStorage.setItem('newsletterShown', 'true');
+            }
+        }, 5000);
+
+        // Close modal when clicking outside
+        document.getElementById('newsletterModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Prevent default anchor behavior
+        document.querySelectorAll('a[href="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+            });
+        });
+
+        // Add active class to navigation on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPos >= sectionTop && scrollPos <= sectionTop + sectionHeight) {
+                    document.querySelectorAll('nav a').forEach(link => {
+                        link.classList.remove('text-primary');
+                        link.classList.add('text-gray-700');
+                    });
+                    
+                    const activeLink = document.querySelector(`nav a[onclick*="${sectionId}"]`);
+                    if (activeLink) {
+                        activeLink.classList.remove('text-gray-700');
+                        activeLink.classList.add('text-primary');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
